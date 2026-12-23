@@ -453,12 +453,20 @@ $('gesture-min').onclick=()=>{
  $('gesture-min').textContent=panel.classList.contains('mini')?'展开':'收起';
 };
 async function loadInitial(){
- const params=new URL(location.href).searchParams,id=params.get('gift'),shared=params.get('share');
+ const params=new URL(location.href).searchParams,hashParams=new URLSearchParams(location.hash.replace(/^#/,''));
+ const id=params.get('gift'),shared=params.get('share')||hashParams.get('share');
  if(shared){
   try{
    received=true;const data=decodeStaticShare(shared);
    model={palette:giftPalette(data.palette),wish:String(data.wish||'').slice(0,80),initials:String(data.initials||'').slice(0,20),giftCount:Math.max(MIN_GIFTS,Math.min(MAX_GIFTS,Number(data.giftCount)||DEFAULT_GIFTS)),gold:Boolean(data.gold),...normalizeGiftSettings(data.notes,data.giftKinds),giftSeed:data.giftSeed>>>0};
-   if(model.wish)prepareGlyphs(model.wish);scene?.setPalette(model.palette);refreshGifts();updateLabels();toast('已打开分享的星夜配置。静态链接不会携带本地照片和音乐。');return;
+   for(const [i,photo] of (Array.isArray(data.photos)?data.photos:[]).slice(0,MAX_PHOTOS).entries()){
+    try{
+     const [head,encoded]=String(photo.data).split(','),bytes=Uint8Array.from(atob(encoded),char=>char.charCodeAt(0));
+     addPhoto({id:'shared-'+i,name:String(photo.name||('photo-'+(i+1)+'.webp')).slice(0,80),blob:new Blob([bytes],{type:head.slice(5,-7)||'image/webp'})});
+    }catch{}
+   }
+   if(model.wish)prepareGlyphs(model.wish);scene?.setPalette(model.palette);refreshOrbit();refreshGifts();updateLabels();
+   toast(photos.length?('已打开分享的星夜，并还原 '+photos.length+' 张照片。'):'已打开分享的星夜配置。音乐不会写入纯静态分享链接。');return;
   }catch{received=false;toast('这份静态分享链接不完整，已载入当前设备的收藏。')}
  }
  if(!id){
