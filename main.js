@@ -1,6 +1,6 @@
 import {engrave,prepareGlyphs} from './lib/engrave.js';
 import {MAX_PHOTOS,MIN_GIFTS,MAX_GIFTS,GIFT_KINDS,GIFT_LABELS,defaultGift,giftPalette,normalizeGiftSettings} from './lib/settings.mjs';
-import {prefs,savePrefs,media,compressPhoto,shareGift,api,decodeStaticShare} from './lib/storage.js';
+import {prefs,savePrefs,media,compressPhoto,shareGift,api,decodeStaticShare} from './lib/storage.js?v=20261223-photo-share';
 import {compressAudio} from './lib/audio.js';
 import {CameraGestures,GestureState} from './lib/gestures.js';
 const $=(id,scope=document)=>scope.getElementById?scope.getElementById(id):scope.querySelector('#'+id);
