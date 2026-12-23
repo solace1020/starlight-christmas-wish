@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#080b16">
+<meta name="description" content="把冬夜的愿望留在星光里。">
+<title>星夜圣诞 · Nocturne de Noël</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Cpath fill='%23ffc985' d='M20 0l3 14 10-7-6 11 13 2-13 3 6 10-10-6-3 13-3-13-10 6 6-10-13-3 13-2L7 7l10 7z'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="./style.css">
+<script type="importmap">{"imports":{"three":"./public/vendor/three/three.module.min.js","three/addons/":"./public/vendor/three/addons/"}}</script>
+<script type="module" src="./main.js"></script>
+</head>
+<body>
+<section id="opening" class="opening" aria-label="星夜圣诞开场">
+  <div id="opening-stars" aria-hidden="true"></div>
+  <div class="opening-meteors" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="opening-mark"><span>✦</span> NOCTURNE DE NOËL</div>
+  <button type="button" id="skip-opening" class="opening-skip">跳过 <span aria-hidden="true">›</span></button>
+  <div class="opening-title"><span class="opening-emblem" aria-hidden="true">✧</span><h1>Merry <em>Christmas</em></h1><p>愿今夜的星光，落在你身旁。</p><span class="opening-line" aria-hidden="true">✦</span></div>
+  <button type="button" id="opening-guide">使用前请先阅读玩法说明 <span aria-hidden="true">↗</span></button>
+</section>
+<main id="experience" data-mode="tree" inert>
+  <canvas id="sky" aria-hidden="true"></canvas>
+  <div class="vignette" aria-hidden="true"></div>
+  <div class="edge-ui">
+    <div class="signature" aria-label="Merry Christmas！！！"><span>✦</span><div><strong>Merry Christmas！！！</strong><small>圣 诞 快 乐</small></div></div>
+    <nav class="top-actions" aria-label="页面工具">
+      <button type="button" id="sound" class="ghost" aria-label="播放音乐" aria-pressed="false" title="播放音乐"><span data-icon="music"></span><span hidden id="sound-label">音乐</span></button>
+      <button type="button" data-open="guide" class="ghost guide-link"><span data-icon="help"></span><span>玩法说明</span></button>
+      <button type="button" id="hide-ui" class="ghost" aria-label="隐藏界面" aria-pressed="false" title="隐藏界面"><span data-icon="eye"></span><span hidden id="hide-label">沉浸</span></button>
+    </nav>
+    <div class="quiet-copy" aria-hidden="true">
+      <p>W I N T E R &nbsp; N O C T U R N E</p><i></i><span>为一颗星，留一个愿望。</span>
+    </div>
+    <div class="bottom-control">
+      <div class="scene-controls">
+        <button type="button" id="scatter" class="tool-button" aria-pressed="false"><span data-icon="scatter"></span><span id="scatter-label">散开</span></button>
+      </div>
+      <nav class="dock" aria-label="场景功能">
+        <button type="button" class="tool-button gesture-button" id="gesture"><span data-icon="camera"></span><span>手势互动</span></button>
+        <button type="button" class="tool-button" data-open="wishGuide"><span data-icon="spark"></span><span>圣诞星</span></button>
+        <button type="button" class="tool-button" data-open="album"><span data-icon="photo"></span><span>照片</span></button>
+        <button type="button" class="tool-button" data-open="decor"><span data-icon="gift"></span><span>礼物</span></button>
+        <button type="button" class="tool-button share-button" data-open="share"><span data-icon="send"></span><span>分享</span></button>
+      </nav>
+    </div>
+  </div>
+  <button type="button" id="star" class="star-hit" aria-label="点击树顶星星许愿" hidden></button>
+  <section id="wish-stage" class="wish-stage" aria-label="圣诞星的愿望" hidden>
+    <div class="wish-inscription">
+      <canvas id="wish-particles" role="img" aria-label="星尘正在刻下愿望"></canvas>
+      <div id="wish-stage-controls"><button type="button" id="wish-edit" class="ghost">重新编辑</button><button type="button" id="wish-ff" class="ghost" aria-label="加快刻印" title="加快刻印" data-icon="fast"></button><button type="button" id="wish-stop" class="ghost" aria-label="结束愿望回放" title="结束愿望回放" data-icon="close"></button></div>
+    </div>
+  </section>
+  <div id="focus-tools" class="focus-tools" hidden>
+    <p id="object-caption" aria-live="polite"></p>
+    <div id="object-actions">
+      <button type="button" id="open-present" class="subaction" hidden>开启礼盒</button>
+      <button type="button" id="edit-present" class="subaction" hidden>布置礼物</button>
+      <button type="button" id="close-object" class="ghost">返回星空</button>
+    </div>
+  </div>
+  <div id="gesture-panel" class="gesture-panel" hidden>
+    <div class="gesture-head"><span>手势互动</span><button type="button" id="gesture-min" aria-label="收起摄像头画面">收起</button></div>
+    <video id="gesture-video" playsinline muted></video>
+    <p id="gesture-state" class="gesture-state">把手放进画面</p>
+  </div>
+  <div id="gesture-cursor" class="gesture-cursor" hidden><i></i></div>
+  <p id="toast" role="status" aria-live="polite"></p>
+  <div id="webgl-error" class="device-message" hidden><h1>当前浏览器未能打开三维星空</h1><p>请使用启用了硬件加速的新版 Edge、Chrome 或 Safari。</p></div>
+</main>
+<dialog id="dialog" aria-labelledby="dialog-title"></dialog>
+<input id="photo-files" type="file" hidden accept="image/*" multiple>
+<input id="music-file" type="file" hidden accept="audio/*,.mp3,.m4a,.aac,.wav,.ogg">
+<audio id="audio" preload="none" loop></audio>
+<noscript>请开启 JavaScript，进入圣诞许愿夜。</noscript>
+</body>
+</html>
