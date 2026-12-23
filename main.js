@@ -370,7 +370,8 @@ window.addEventListener('keydown',e=>{
  if(!dialog.open&&e.key==='Escape'&&(scene?.chosen||scene?.gallery.selected)){scene.closeGift();scene.selectPhoto(null);return}
 });
 function share(){
- mount('share','把这个冬夜送出去','<p class="dialog-copy">把当前的愿望、礼盒、照片和自选音乐打包成一条链接，谁拿到都能打开同一棵圣诞树。照片与音乐会自动压缩后上传（音乐压成单声道 MP3），链接 30 天后失效。</p><div class="modal-actions">'+button(icon('send')+' 生成分享链接','id="make-link" '+(shareBusy?'disabled':''),true)+'</div><p class="share-status" id="share-status" role="status"></p><div class="share-url" id="share-url-line" hidden><input class="field" id="share-url" readonly aria-label="礼物链接"><div class="modal-actions">'+button('复制链接','id="copy-link"')+'</div></div>');
+ const staticShare=location.hostname.endsWith('.github.io');
+ mount('share','把这个冬夜送出去','<p class="dialog-copy">'+(staticShare?'当前是纯静态网站：照片会在浏览器内压成便携 WebP 并写入分享链接，朋友打开即可还原。为控制链接长度，自选音乐不会包含。':'把当前的愿望、礼盒、照片和自选音乐打包成一条链接，谁拿到都能打开同一棵圣诞树。照片与音乐会自动压缩后上传（音乐压成单声道 MP3），链接 30 天后失效。')+'</p><div class="modal-actions">'+button(icon('send')+' 生成分享链接','id="make-link" '+(shareBusy?'disabled':''),true)+'</div><p class="share-status" id="share-status" role="status"></p><div class="share-url" id="share-url-line" hidden><input class="field" id="share-url" readonly aria-label="礼物链接"><div class="modal-actions">'+button('复制链接','id="copy-link"')+'</div></div>');
  $('make-link').onclick=async()=>{
   if(shareBusy)return;shareBusy=true;const token=formToken;
   const progress=s=>{if(formToken===token)$('share-status').textContent=s};
